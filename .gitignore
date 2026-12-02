@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+node_modules/
+
+# render scratch directories (render_pages.py --out)
+.tmp_render/
+tmp*/
+
+# editor/agent version snapshots
+.writing/
+
+# LaTeX by-products from examples/
+examples/*.aux
+examples/*.log

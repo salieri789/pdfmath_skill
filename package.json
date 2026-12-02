@@ -1,0 +1,15 @@
+{
+  "name": "pdf-math-to-markdown",
+  "version": "0.2.0",
+  "private": true,
+  "description": "KaTeX validation helpers for pdf-math-to-markdown",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate_formulas.js examples/sample.md",
+    "simulate": "node scripts/simulate_markdown.js examples/sample.md"
+  },
+  "devDependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3"
+  }
+}

@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Environment check
+        run: python scripts/check_env.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke test
+        run: |
+          python scripts/pdfmath.py inspect examples/sample.pdf
+          python scripts/pdfmath.py prepare examples/sample.pdf -o /tmp/pdfmath-work
+          python scripts/pdfmath.py check examples/sample.md
+
+      - name: Validate example output
+        run: |
+          python scripts/check_markdown.py examples/sample.md
+          node scripts/validate_formulas.js examples/sample.md
+          node scripts/simulate_markdown.js examples/sample.md
